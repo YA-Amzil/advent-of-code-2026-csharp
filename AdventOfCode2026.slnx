@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Day01-DustyShed/Day01-DustyShed.csproj" />
+    <Project Path="src/Day02-FulminatingFarmland/Day02-FulminatingFarmland.csproj" />
   </Folder>
 </Solution>
