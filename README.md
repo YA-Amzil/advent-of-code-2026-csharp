@@ -1,0 +1,55 @@
+# Advent of Code 2026 — C#
+
+My solutions to [Advent of Code 2026](https://adventofcode.com/2026), written in modern C# on .NET 11.
+
+The focus is on clear, readable code rather than the shortest or fastest possible solution.
+Each day is a small, self-contained console app with its own notes.
+
+## Structure
+
+```text
+src/
+  Day01-DustyShed/
+    Program.cs           # Solution for both parts
+    README.md            # Approach, complexity and lessons learned
+    sample-input.txt     # Example from the puzzle description
+    input.txt            # Personal puzzle input (not committed)
+```
+
+## Running a solution
+
+Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download).
+
+```bash
+dotnet run --project src/Day01-DustyShed
+```
+
+Puzzle inputs are personal and are not shared, as the Advent of Code author asks.
+To run a day, download your own input (see below) or save it from the puzzle page
+as `input.txt` in that day's folder.
+
+## Downloading puzzle inputs
+
+```powershell
+./powershell/get-input.ps1 -Day 2          # skips days already downloaded
+./powershell/get-input.ps1 -Day 2 -Force   # downloads again
+```
+
+The script needs your Advent of Code session cookie. Log in at adventofcode.com,
+open the browser developer tools and copy the value of the `session` cookie.
+Then create a `.env` file in the repository root (it is git-ignored):
+
+```text
+AOC_SESSION=your-cookie-value
+AOC_USER_AGENT=
+```
+
+`AOC_USER_AGENT` is optional and identifies you to the Advent of Code servers,
+for example with a link to your repository. Environment variables with the same
+names take precedence over the `.env` file.
+
+## Progress
+
+| Day | Puzzle | Stars |
+|----:|--------|:-----:|
+| 1 | [Dusty Shed](src/Day01-DustyShed) | |

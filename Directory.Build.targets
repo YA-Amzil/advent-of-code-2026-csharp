@@ -1,0 +1,6 @@
+<Project>
+  <!-- Copy the puzzle inputs next to the compiled app, so they are found no matter where you run it from. -->
+  <ItemGroup>
+    <None Update="*.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
