@@ -52,4 +52,4 @@ names take precedence over the `.env` file.
 
 | Day | Puzzle | Stars |
 |----:|--------|:-----:|
-| 1 | [Dusty Shed](src/Day01-DustyShed) | |
+| 1 | [Dusty Shed](src/Day01-DustyShed) | ⭐⭐ |
