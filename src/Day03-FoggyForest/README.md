@@ -12,17 +12,37 @@ exactly once, with no duplicates to remove.
 Only squares with sides along the grid lines count: the fully wooded 5×5 example has
 30 squares (16 + 9 + 4 + 1 for sides 1 to 4), so tilted squares are not included.
 
+**Part 2:** squares may now be tilted. A square is fixed by one corner and the side to the next
+corner, written as a step `(across, down)`. Turning that step a quarter turn gives the next
+side, `(-down, across)`, so the four corners are:
+
+- the starting tree,
+- `+ (across, down)`,
+- `+ (across - down, down + across)`,
+- `+ (-down, across)`.
+
+Each square has four sides, and exactly one of them points with `across > 0` and `down >= 0`.
+Only trying those steps counts each square once. `down = 0` gives the grid-aligned squares
+of part 1.
+
 ## Complexity
 
 **Part 1:** O(T · N) time, where T is the number of trees and N the side of the map: each tree
-tries at most N side lengths, each checked in constant time. For a 141 × 141 map with about
-1,500 trees, that is roughly 200,000 checks. O(1) extra space: the map is read as it is.
+tries at most N side lengths. O(1) extra space.
+
+**Part 2:** O(T · N²) time: each tree tries every `(across, down)` step that fits, up to about
+N²/2 of them for a tree in the top row, fewer further down. For a 141 × 141 map with about
+1,500 trees, that is roughly 5 million cheap checks, well under a second. O(1) extra space.
 
 ## Lessons learned
 
-- Count each shape from one fixed "anchor" (here the top-left corner) to avoid counting the
-  same square four times and having to divide or deduplicate.
+- Count each shape from one fixed "anchor" to avoid counting the same square several times.
 - Check the input size before optimizing: at this size, the simplest correct algorithm runs
   instantly.
 - An all-filled example is a quick way to confirm the rules: 30 squares in a 5×5 grid rules
-  out tilted squares.
+  out tilted squares in part 1, and 196 in a 7×7 grid confirms the tilted count in part 2.
+- A tilted square is described by a side vector `(a, b)`; turning it 90° gives `(-b, a)`.
+  Restricting the vector to one quadrant (`a > 0`, `b >= 0`) picks one representative per square.
+- Let the lookup helper answer "outside the map" with `false`, so tilted corners that fall off
+  the edge need no special cases.
+- When part 2 has its own example, give it its own sample file instead of overwriting part 1's.
