@@ -1,14 +1,20 @@
-﻿var sample = ReadInput("sample-input.txt");
+﻿var samplePartOne = ReadInput("sample-input.txt");
+var samplePartTwo = ReadInput("sample-input-part2.txt");
 var input = ReadInput("input.txt");
 
-Console.WriteLine($"The answer to part 1 of the sample is: {SolvePartOne(sample)}");
+Console.WriteLine($"The answer to part 1 of the sample is: {SolvePartOne(samplePartOne)}");
 Console.WriteLine($"The answer to part 1 of the puzzle is: {SolvePartOne(input)}");
+Console.WriteLine($"The answer to part 2 of the sample is: {SolvePartTwo(samplePartTwo)}");
+Console.WriteLine($"The answer to part 2 of the puzzle is: {SolvePartTwo(input)}");
 
 // Total of the fewest printer instructions needed to reprint every barcode.
 static long SolvePartOne(string[] lines) =>
     lines
         .Where(line => line.Length > 0)
         .Sum(barcode => (long)FewestInstructions(barcode));
+
+// The whole document is one barcode that was split over several lines.
+static long SolvePartTwo(string[] lines) => FewestInstructions(string.Concat(lines));
 
 // The printer repeats its instructions, so the shortest instruction list is the shortest
 // repeat length that fits the barcode. Using the whole barcode always fits, so a
