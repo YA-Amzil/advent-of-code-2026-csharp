@@ -57,3 +57,4 @@ names take precedence over the `.env` file.
 | 3 | [Foggy Forest](src/Day03-FoggyForest) | ⭐⭐ |
 | 4 | [Perilous Pier](src/Day04-PerilousPier) | ⭐⭐ |
 | 5 | [Rhythmic Factory](src/Day05-RhythmicFactory) | ⭐⭐ |
+| 6 | [Obscured Airfield](src/Day06-ObscuredAirfield) | |
