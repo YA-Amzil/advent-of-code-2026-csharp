@@ -2,5 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/Day01-DustyShed/Day01-DustyShed.csproj" />
     <Project Path="src/Day02-FulminatingFarmland/Day02-FulminatingFarmland.csproj" />
+    <Project Path="src/Day03-FoggyForest/Day03-FoggyForest.csproj" />
   </Folder>
 </Solution>
