@@ -4,5 +4,6 @@
     <Project Path="src/Day02-FulminatingFarmland/Day02-FulminatingFarmland.csproj" />
     <Project Path="src/Day03-FoggyForest/Day03-FoggyForest.csproj" />
     <Project Path="src/Day04-PerilousPier/Day04-PerilousPier.csproj" />
+    <Project Path="src/Day05-RhythmicFactory/Day05-RhythmicFactory.csproj" />
   </Folder>
 </Solution>
