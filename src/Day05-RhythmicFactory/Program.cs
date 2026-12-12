@@ -1,24 +1,37 @@
 ﻿using System.Text.RegularExpressions;
 
-const int MaxPresses = 3;
+const int PartOnePresses = 3;
+const long LargestFourDigitNumber = 9999;
 
 var sample = ReadInput("sample-input.txt");
 var input = ReadInput("input.txt");
 
 Console.WriteLine($"The answer to part 1 of the sample is: {SolvePartOne(sample)}");
 Console.WriteLine($"The answer to part 1 of the puzzle is: {SolvePartOne(input)}");
+Console.WriteLine($"The answer to part 2 of the sample is: {SolvePartTwo(sample)}");
+Console.WriteLine($"The answer to part 2 of the puzzle is: {SolvePartTwo(input)}");
 
 // Sum of every distinct number the screen can show after at most three button presses.
-static long SolvePartOne(string[] lines)
+// Three presses keep the numbers small, so the screen size never matters here.
+static long SolvePartOne(string[] lines) =>
+    ReachableNumbers(ParseButtons(lines), PartOnePresses, largestDisplay: long.MaxValue).Sum();
+
+// Sum of every distinct number a four-digit screen can show after any number of presses.
+static long SolvePartTwo(string[] lines) =>
+    ReachableNumbers(ParseButtons(lines), maxPresses: int.MaxValue, LargestFourDigitNumber).Sum();
+
+// Every number the screen can show within maxPresses presses. A press whose result would be
+// larger than largestDisplay does nothing, which leaves the screen on a number already reached.
+static HashSet<long> ReachableNumbers(List<Button> buttons, int maxPresses, long largestDisplay)
 {
-    var buttons = ParseButtons(lines);
     var reachable = new HashSet<long> { 0 };
     var newlyReached = new List<long> { 0 };
 
     // Breadth-first: each round presses every button on the numbers first reached in the
     // previous round. A number seen earlier was already expanded with more presses to spare,
-    // so expanding it again could not reach anything new.
-    for (var press = 1; press <= MaxPresses; press++)
+    // so expanding it again could not reach anything new. When a round finds nothing new,
+    // no later round can either, so the search stops even without a press limit.
+    for (var press = 1; press <= maxPresses && newlyReached.Count > 0; press++)
     {
         var nextRound = new List<long>();
         foreach (var display in newlyReached)
@@ -26,7 +39,7 @@ static long SolvePartOne(string[] lines)
             foreach (var button in buttons)
             {
                 var result = Press(button, display);
-                if (reachable.Add(result))
+                if (result <= largestDisplay && reachable.Add(result))
                 {
                     nextRound.Add(result);
                 }
@@ -36,7 +49,7 @@ static long SolvePartOne(string[] lines)
         newlyReached = nextRound;
     }
 
-    return reachable.Sum();
+    return reachable;
 }
 
 static long Press(Button button, long display) => button switch
