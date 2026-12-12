@@ -55,3 +55,4 @@ names take precedence over the `.env` file.
 | 1 | [Dusty Shed](src/Day01-DustyShed) | ⭐⭐ |
 | 2 | [Fulminating Farmland](src/Day02-FulminatingFarmland) | ⭐⭐ |
 | 3 | [Foggy Forest](src/Day03-FoggyForest) | ⭐⭐ |
+| 4 | [Perilous Pier](src/Day04-PerilousPier) | |
