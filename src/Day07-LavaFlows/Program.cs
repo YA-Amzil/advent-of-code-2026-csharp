@@ -1,8 +1,13 @@
-﻿var sample = ReadInput("sample-input.txt");
+﻿using System.Numerics;
+
+var sample = ReadInput("sample-input.txt");
 var input = ReadInput("input.txt");
 
 Console.WriteLine($"The answer to part 1 of the sample is: {SolvePartOne(sample)}");
 Console.WriteLine($"The answer to part 1 of the puzzle is: {SolvePartOne(input)}");
+
+// Part 2 has no example: the example instructions do not mention a location X.
+Console.WriteLine($"The answer to part 2 of the puzzle is: {SolvePartTwo(input)}");
 
 // Coordinates of the SHOVEL. The answer is a coordinate pair, so it is returned as text.
 static string SolvePartOne(string[] lines)
@@ -13,6 +18,80 @@ static string SolvePartOne(string[] lines)
         ? $"{shovel.X},{shovel.Y}"
         : throw new InvalidOperationException("The instructions never pin down the SHOVEL.");
 }
+
+// Coordinates of the location named X. Working forwards, as in part 1, never reaches it: it
+// only follows from several descriptions taken together, some of them read backwards. So every
+// description becomes an equation, and the equations are solved as one system.
+static string SolvePartTwo(string[] lines)
+{
+    var reduced = Reduce(ParseDescriptions(lines).Select(ToEquation));
+
+    // X is pinned down exactly when one reduced equation mentions X and nothing else.
+    var equationForX = reduced.SingleOrDefault(equation => equation.Mentions("X") && equation.Coefficients.Count == 1)
+        ?? throw new InvalidOperationException("The instructions do not pin down X.");
+
+    var coefficient = equationForX.Coefficients["X"];
+    return $"{DivideExactly(equationForX.ConstantX, coefficient)},{DivideExactly(equationForX.ConstantY, coefficient)}";
+}
+
+// Every description is a linear equation between locations, the same for both coordinates:
+//   "A is at 3,4"           A = (3, 4)
+//   "B is +1,-2 from A"     B - A = (1, -2)
+//   "C is between A and B"  2C - A - B = (0, 0)
+static Equation ToEquation((string Name, Description Description) instruction)
+{
+    var (name, description) = instruction;
+    return description switch
+    {
+        Fixed(var position) => Equation.Of(position, (name, 1)),
+        Offset(var step, var origin) => Equation.Of(step, (name, 1), (origin, -1)),
+        Midpoint(var first, var second) => Equation.Of(new Point(0, 0), (name, 2), (first, -1), (second, -1)),
+    };
+}
+
+// Gauss-Jordan elimination, one equation at a time. Each kept equation "owns" one location
+// (its pivot), and no other kept equation mentions that location. A new equation first has
+// every owned location removed from it; if anything is left, it takes one of its locations as
+// its own pivot and removes that location from all earlier equations.
+static List<Equation> Reduce(IEnumerable<Equation> equations)
+{
+    var kept = new List<(string Pivot, Equation Equation)>();
+
+    foreach (var equation in equations)
+    {
+        var current = equation;
+        foreach (var (pivot, keptEquation) in kept)
+        {
+            current = current.Eliminate(pivot, keptEquation);
+        }
+
+        if (current.Coefficients.Count == 0)
+        {
+            // Everything cancelled out: either a repeat of what is already known, or a contradiction.
+            if (!current.ConstantX.IsZero || !current.ConstantY.IsZero)
+            {
+                throw new InvalidOperationException("The instructions contradict each other.");
+            }
+
+            continue;
+        }
+
+        var newPivot = current.Coefficients.Keys.First();
+        for (var i = 0; i < kept.Count; i++)
+        {
+            kept[i] = (kept[i].Pivot, kept[i].Equation.Eliminate(newPivot, current));
+        }
+
+        kept.Add((newPivot, current));
+    }
+
+    return kept.Select(entry => entry.Equation).ToList();
+}
+
+static BigInteger DivideExactly(BigInteger value, BigInteger divisor) =>
+    BigInteger.Remainder(value, divisor).IsZero
+        ? value / divisor
+        : throw new InvalidOperationException($"{value}/{divisor} is not a whole number.");
 
 // Works out every location the instructions can pin down. A location may be described several
 // times, and some descriptions point at locations that are never described at all, so there is
@@ -97,3 +176,66 @@ record Offset(Point Step, string Origin);
 record Midpoint(string First, string Second);
 
 union Description(Fixed, Offset, Midpoint);
+
+// sum of (coefficient * location) = constant, used for the X and the Y coordinate alike.
+// BigInteger keeps every step exact: elimination multiplies coefficients, which could overflow a long.
+record Equation(Dictionary<string, BigInteger> Coefficients, BigInteger ConstantX, BigInteger ConstantY)
+{
+    public static Equation Of(Point constant, params (string Location, long Coefficient)[] terms)
+    {
+        var coefficients = new Dictionary<string, BigInteger>();
+        foreach (var (location, coefficient) in terms)
+        {
+            coefficients[location] = coefficients.GetValueOrDefault(location) + coefficient;
+        }
+
+        return new Equation(coefficients, constant.X, constant.Y).WithoutZeroTerms();
+    }
+
+    public bool Mentions(string location) => Coefficients.ContainsKey(location);
+
+    // Removes `location` from this equation by subtracting the right multiple of `other`,
+    // which must mention it. Both are scaled to whole numbers first, so nothing is rounded.
+    public Equation Eliminate(string location, Equation other)
+    {
+        if (!Mentions(location))
+        {
+            return this;
+        }
+
+        var scaleThis = other.Coefficients[location];
+        var scaleOther = Coefficients[location];
+
+        var coefficients = Coefficients.ToDictionary(term => term.Key, term => term.Value * scaleThis);
+        foreach (var (otherLocation, coefficient) in other.Coefficients)
+        {
+            coefficients[otherLocation] = coefficients.GetValueOrDefault(otherLocation) - coefficient * scaleOther;
+        }
+
+        return new Equation(
+                coefficients,
+                ConstantX * scaleThis - other.ConstantX * scaleOther,
+                ConstantY * scaleThis - other.ConstantY * scaleOther)
+            .WithoutZeroTerms()
+            .Simplified();
+    }
+
+    private Equation WithoutZeroTerms() =>
+        this with { Coefficients = Coefficients.Where(term => !term.Value.IsZero).ToDictionary() };
+
+    // Divides everything by the greatest common divisor, so the numbers stay small.
+    private Equation Simplified()
+    {
+        var divisor = Coefficients.Values
+            .Append(ConstantX)
+            .Append(ConstantY)
+            .Aggregate(BigInteger.Zero, BigInteger.GreatestCommonDivisor);
+
+        return divisor.IsZero || divisor.IsOne
+            ? this
+            : new Equation(
+                Coefficients.ToDictionary(term => term.Key, term => term.Value / divisor),
+                ConstantX / divisor,
+                ConstantY / divisor);
+    }
+}

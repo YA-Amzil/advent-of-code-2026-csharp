@@ -18,11 +18,35 @@ until a sweep finds nothing new, then read off the SHOVEL.
 Checked separately: rechecking every usable description against the final positions found
 no disagreements, so the order of the sweeps cannot change the answer.
 
+**Part 2:** "the X" is the location literally named `X`. Working forwards never reaches it, and
+neither does solving each description for its single unknown, in either direction. It only
+follows from many descriptions taken together.
+
+So every description becomes a linear equation, the same for both coordinates:
+
+| Description            | Equation            |
+|------------------------|---------------------|
+| `A is at 3,4`          | A = (3, 4)          |
+| `B is +1,-2 from A`    | B − A = (1, −2)     |
+| `C is between A and B` | 2C − A − B = (0, 0) |
+
+These are solved as one system with Gauss–Jordan elimination, one equation at a time: each kept
+equation "owns" one location that no other kept equation mentions. X is pinned down exactly when
+a reduced equation mentions X and nothing else. All arithmetic uses `BigInteger` and divides by
+the greatest common divisor after every step, so nothing overflows or is rounded.
+
+For this input, the 811 descriptions are all independent: 915 names minus 811 equations leaves
+104 locations the instructions do not pin down, but X does not depend on any of them.
+
 ## Complexity
 
 **Part 1:** each sweep is O(D) for D descriptions, and the number of sweeps is at most the
 length of the longest chain of dependencies, so O(D · L) in the worst case. With 811
 descriptions, this is instant. O(D) space for the known locations.
+
+**Part 2:** Gauss–Jordan elimination is O(D² · K) in the worst case, where K is the number of
+locations an equation mentions after elimination. The equations start with at most 3 locations
+and stay fairly sparse, so 811 equations reduce in well under a second.
 
 ## Lessons learned
 
@@ -36,3 +60,13 @@ descriptions, this is instant. O(D) space for the known locations.
 - A list pattern such as `[var name, "is", "between", var first, "and", var second]` parses
   and validates a sentence-shaped line in one readable step.
 - `long.Parse` accepts a leading `+`, so offsets like `+17,-161` need no special handling.
+- A description is an equation, and equations can be read in any direction: "B is +1,-2
+  from A" also tells you where A is once B is known.
+- When one-unknown-at-a-time solving stalls, the remaining unknowns may still be pinned down
+  by the equations together. Gaussian elimination answers that exactly.
+- Explore before building. Counting names, plotting points and a throw-away prototype showed
+  what part 2's vague question meant, before any of it went into the solution.
+- Exact arithmetic (`BigInteger` plus dividing by the GCD) avoids both overflow and the
+  rounding errors that `double` elimination would bring.
+- Two independent implementations that agree (a dense matrix prototype and the readable
+  equation-by-equation version) are a strong check when there is no example answer.
