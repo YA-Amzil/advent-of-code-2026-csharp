@@ -6,5 +6,6 @@
     <Project Path="src/Day04-PerilousPier/Day04-PerilousPier.csproj" />
     <Project Path="src/Day05-RhythmicFactory/Day05-RhythmicFactory.csproj" />
     <Project Path="src/Day06-ObscuredAirfield/Day06-ObscuredAirfield.csproj" />
+    <Project Path="src/Day07-LavaFlows/Day07-LavaFlows.csproj" />
   </Folder>
 </Solution>
