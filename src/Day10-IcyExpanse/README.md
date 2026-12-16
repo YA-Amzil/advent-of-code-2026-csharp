@@ -14,6 +14,16 @@ Puzzle: https://adventofcode.com/2026/day/10
 Robots may not share a tile, but that never costs extra instructions. Robots are
 interchangeable: when one blocks another, they swap shelters and the total stays the same.
 
+**Part 2:** A* search over the positions of all robots together.
+
+- Every robot has its own closed-off area with one shelter, so robots never meet. The program
+  checks this and stops with an error if it is not true.
+- For every tile and direction, it works out in advance where a robot ends up. A robot that is
+  blocked stays where it is.
+- A broadcast moves a robot at most one step, so the robot furthest from its shelter gives a
+  minimum for the broadcasts still needed. Positions with the lowest "sent + still needed" are
+  tried first, so the first time all robots are in a shelter is also the cheapest.
+
 ## Complexity
 
 For R robots, S shelters and T open tiles per region:
@@ -21,6 +31,15 @@ For R robots, S shelters and T open tiles per region:
 **Part 1:** O(R · T) for the searches and O(R · S · 2^S) for the assignment at most, with
 O(T + 2^S) space. The largest group has 12 robots and 12 shelters, so at most 4,096 sets.
 Trying every order would mean 12! = 479 million assignments.
+
+**Part 2:** in the worst case O(T^R · (R + log T^R)) time and O(R · T^R) space, where T is now
+the number of tiles in one robot's area. In practice the estimate avoids nearly all of it. For
+the 12 robots:
+
+| Search | Positions stored | Time |
+|---|---:|---:|
+| Breadth-first search | 74,642,232 | 195 s |
+| A* | 38,516 | 0.2 s |
 
 ## Lessons learned
 
@@ -32,3 +51,9 @@ Trying every order would mean 12! = 479 million assignments.
   without collisions exists with exactly the calculated number of instructions.
 - When only "which ones are used" matters and not the order, dynamic programming over sets
   replaces trying every permutation.
+- Check the shape of the input before designing. Seeing that every robot has its own area made
+  the collision rules for part 2 unnecessary.
+- A* is breadth-first search with a good estimate. The estimate may be too low but never too
+  high; otherwise the first answer found might not be the cheapest.
+- Two arrays with the same content are not equal in C#, so they do not work as dictionary
+  keys. Strings do compare by content.
