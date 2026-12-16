@@ -61,3 +61,4 @@ names take precedence over the `.env` file.
 | 7 | [Lava Flows](src/Day07-LavaFlows) | ⭐⭐ |
 | 8 | [Word Pass](src/Day08-WordPass) | ⭐⭐ |
 | 9 | [Peaceful Parlor](src/Day09-PeacefulParlor) | ⭐⭐ |
+| 10 | [Icy Expanse](src/Day10-IcyExpanse) | |

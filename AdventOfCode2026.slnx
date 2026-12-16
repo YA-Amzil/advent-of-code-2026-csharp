@@ -9,5 +9,6 @@
     <Project Path="src/Day07-LavaFlows/Day07-LavaFlows.csproj" />
     <Project Path="src/Day08-WordPass/Day08-WordPass.csproj" />
     <Project Path="src/Day09-PeacefulParlor/Day09-PeacefulParlor.csproj" />
+    <Project Path="src/Day10-IcyExpanse/Day10-IcyExpanse.csproj" />
   </Folder>
 </Solution>
