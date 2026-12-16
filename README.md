@@ -60,4 +60,4 @@ names take precedence over the `.env` file.
 | 6 | [Obscured Airfield](src/Day06-ObscuredAirfield) | ⭐⭐ |
 | 7 | [Lava Flows](src/Day07-LavaFlows) | ⭐⭐ |
 | 8 | [Word Pass](src/Day08-WordPass) | ⭐⭐ |
-| 9 | [Peaceful Parlor](src/Day09-PeacefulParlor) | |
+| 9 | [Peaceful Parlor](src/Day09-PeacefulParlor) | ⭐⭐ |
