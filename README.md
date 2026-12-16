@@ -59,4 +59,4 @@ names take precedence over the `.env` file.
 | 5 | [Rhythmic Factory](src/Day05-RhythmicFactory) | ⭐⭐ |
 | 6 | [Obscured Airfield](src/Day06-ObscuredAirfield) | ⭐⭐ |
 | 7 | [Lava Flows](src/Day07-LavaFlows) | ⭐⭐ |
-| 8 | [Word Pass](src/Day08-WordPass) | |
+| 8 | [Word Pass](src/Day08-WordPass) | ⭐⭐ |
