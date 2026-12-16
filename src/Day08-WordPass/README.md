@@ -11,11 +11,27 @@ letter of the password, then read the password out.
 The copied letters are taken out as a separate array before appending, so a step can never
 read letters that it is adding itself.
 
+**Part 2:** the password moves 100 trillion letters further along, far too long to build.
+Instead, each letter is traced back to the seed:
+
+- After N steps the text has `seed + N(N + 1) / 2` letters, so every position belongs to the
+  first step that made the text long enough to reach it. That step is estimated with a square
+  root and then corrected exactly, because floating point can be off by one.
+- Step N copied letters N to 2N − 1 in reverse, so the j-th letter it wrote is a copy of
+  letter `2N − j`. Jump there and repeat until the position is inside the seed.
+
+Each jump lands near the square root of the position, so it takes only a handful of jumps:
+100,000,000,001,510 → 26,532,950 → 13,598 → 270 → 37 → 15 → 7 for the first letter here.
+
 ## Complexity
 
 **Part 1:** after k steps the text has `seed + k(k + 1) / 2` letters, so reaching position P
 takes about √(2P) steps and O(P) time and space in total. For a password ending at letter
 1,525, that is 55 steps.
+
+**Part 2:** per letter, each jump takes the position from P to roughly √(8P), so the number of
+jumps grows like log log P: 6 jumps for a position of 100 trillion. O(L · log log P) time for a
+password of L letters, and O(L) space.
 
 ## Lessons learned
 
@@ -25,3 +41,9 @@ takes about √(2P) steps and O(P) time and space in total. For a password endin
   step's letters ever overlapped the end of the text.
 - A matching 8-letter password is good; matching the puzzle's whole 71-letter text after
   step 11 is a much stronger check.
+- When the text is too big to build, ask where a single letter came from. If every letter is a
+  copy of an earlier one, tracing copies back to the start needs no memory at all.
+- `Math.Sqrt` on large numbers can be off by one. Use it for an estimate, then correct it with
+  exact whole-number arithmetic.
+- The simple simulation from part 1 is the perfect test for the clever part 2: they agreed
+  on every one of the first 100,000 positions for both seeds.
