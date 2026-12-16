@@ -14,11 +14,24 @@ readable trace, all six for a damaged one, and none for an obstruction.
 - When the queue is empty, every tile with one shape left is known and counts towards the
   print time.
 
+**Part 2:** the same propagation plus one extra rule: never close a loop too early.
+
+- Tiles that are certain to be connected, directly or through other tiles, get the same
+  circuit number (a flood fill).
+- If two neighbours already belong to the same circuit, connecting them again would close a
+  loop that leaves other traces out, so the shapes that would do that are ruled out.
+- The two rules take turns until neither changes anything. Once a single circuit contains
+  every trace, the early-loop rule stops, because closing the loop is then the goal.
+- At the end the program checks that the board really is one complete loop.
+
 ## Complexity
 
 **Part 1:** O(T) time and space for T tiles. A tile starts with at most six shapes and only
 ever loses them, so it can change at most five times and put its neighbours back in the queue
 at most five times.
+
+**Part 2:** O(R · T) time for R rounds, because every round numbers the circuits again, and
+O(T) space. The real input needs only 8 rounds for 19,600 tiles.
 
 ## Lessons learned
 
@@ -30,3 +43,9 @@ at most five times.
   more tiles in the larger example, but then the total is 2080566 instead of the expected
   1853455. The example decides: only deductions from a tile and its direct neighbours count.
 - Comparing the deduced boards tile by tile is a stronger check than comparing only the totals.
+- Try the simplest extra rule before writing a search that guesses and backtracks. Here that
+  one rule repaired the whole board.
+- Rules that only remove impossible shapes never guess. If they finish the board, the solution
+  is the only one.
+- When code relies on an assumption about the input (no guessing needed), check it and throw a
+  clear error, so it can never print a wrong answer silently.
