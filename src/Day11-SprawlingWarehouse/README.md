@@ -13,9 +13,26 @@ number in the accumulator.
 - Parsing uses list patterns on the words of a line, so each pattern looks like the line it
   matches.
 
+**Part 2:** run the program backwards on ranges of values.
+
+- Start with the single value 2026 and handle the instructions from last to first.
+- A value after an instruction came from one of two cases. If the instruction was skipped, the
+  value stayed the same and the condition was false for it. If it ran, undoing the operation
+  gives the value before, and the condition was true for that value.
+- Both operations turn a range into a range (`value - acc` also turns it around), and a
+  condition cuts a range in two. So the possible values stay a list of ranges, which are
+  sorted and joined after every instruction.
+- After the first instruction, the total size of the ranges is the answer.
+
+Tracking single values worked for the sample, but on the real input it had not finished after
+five minutes: the answer is about 2.4 × 10^14 locations.
+
 ## Complexity
 
 **Part 1:** O(n) time and space for n instructions: one pass to parse and one to run.
+
+**Part 2:** O(n · k log k) time and O(k) space, where k is the number of ranges. The real
+input ends with 185,032 ranges.
 
 ## Lessons learned
 
@@ -25,3 +42,8 @@ number in the accumulator.
   of wrapping around silently to a wrong answer.
 - Union types fit naturally when a value is "exactly one of these kinds", such as the three
   kinds of condition.
+- When there are too many answers to list, count them in groups. A range holds trillions of
+  values but costs only two numbers.
+- Running a program backwards works well when every step is easy to undo.
+- Check a range-based answer at its edges: both ends of every range must give 2026, and the
+  values just outside must not. A brute-force run over a window of 4 million values agreed too.
