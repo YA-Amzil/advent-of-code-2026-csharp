@@ -11,5 +11,6 @@
     <Project Path="src/Day09-PeacefulParlor/Day09-PeacefulParlor.csproj" />
     <Project Path="src/Day10-IcyExpanse/Day10-IcyExpanse.csproj" />
     <Project Path="src/Day11-SprawlingWarehouse/Day11-SprawlingWarehouse.csproj" />
+    <Project Path="src/Day12-UnfathomableWorkshop/Day12-UnfathomableWorkshop.csproj" />
   </Folder>
 </Solution>

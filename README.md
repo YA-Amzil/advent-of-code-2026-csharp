@@ -63,3 +63,4 @@ names take precedence over the `.env` file.
 | 9 | [Peaceful Parlor](src/Day09-PeacefulParlor) | ⭐⭐ |
 | 10 | [Icy Expanse](src/Day10-IcyExpanse) | ⭐⭐ |
 | 11 | [Sprawling Warehouse](src/Day11-SprawlingWarehouse) | ⭐⭐ |
+| 12 | [Unfathomable Workshop](src/Day12-UnfathomableWorkshop) | |
