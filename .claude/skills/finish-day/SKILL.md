@@ -20,8 +20,8 @@ branch. Below, `day-02-bridge-repair` stands for that branch.
 2. **Verify:** `dotnet build` succeeds without warnings, and
    `dotnet run --project src/Day02-BridgeRepair` prints the answers.
 3. **Complete the notes.** Make sure the day's `README.md` has the question and accepted
-   answer of every solved part in its Puzzle table, and its Algorithm, Approach, Complexity
-   and Lessons learned filled in for every solved part. Fill in the stars in the root
+   answer of every solved part in its Puzzle table, and its Algorithm, In practice, Approach,
+   Complexity and Lessons learned filled in for every solved part. Fill in the stars in the root
    `README.md` puzzles table, written as escaped asterisks so Markdown shows them as stars:
    `\*` for one star or `\*\*` for two. Update the star total above the table too.
    Commit: `docs(day02): complete notes and progress`.

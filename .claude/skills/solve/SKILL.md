@@ -43,7 +43,8 @@ adventofcode.com can confirm it: they submit it themselves. Never submit answers
 
 Then fill in the day's `README.md`: this part's question in the Puzzle table, in one sentence
 of your own words; the Algorithm section, naming the algorithm used in plain words, with a
-table of alternatives (better, the same or worse, and why) and a one-line verdict; then
+table of alternatives (better, the same or worse, and why) and a one-line verdict; the In
+practice section, with concrete, real-world situations where the same technique is used; then
 Approach and Complexity for this part, plus any Lessons learned worth remembering. Do not copy
 the puzzle text into the repository.
 

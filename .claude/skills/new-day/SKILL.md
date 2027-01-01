@@ -58,6 +58,8 @@ Below, `02` and `BridgeRepair` stand for the actual day and title.
 
    ## Algorithm
 
+   ## In practice
+
    ## Approach
 
    ## Complexity

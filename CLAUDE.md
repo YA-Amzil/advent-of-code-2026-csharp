@@ -60,10 +60,11 @@ By hand:
    ```
 
 3. Add `sample-input-part1.txt` with the example from the puzzle text, and a `README.md`
-   that follows the Day 1 layout (Puzzle, Algorithm, Approach, Complexity, Lessons learned).
-   The Puzzle section holds each part's question, in your own words, and its accepted answer.
-   The Algorithm section names the algorithm used, in plain words, and compares it with
-   alternatives in a table: better, the same or worse, and why.
+   that follows the Day 1 layout (Puzzle, Algorithm, In practice, Approach, Complexity,
+   Lessons learned). The Puzzle section holds each part's question, in your own words, and
+   its accepted answer. The Algorithm section names the algorithm used, in plain words, and
+   compares it with alternatives in a table: better, the same or worse, and why. The In
+   practice section gives concrete, real-world situations where the same technique is used.
 4. Download the input: `./powershell/get-input.ps1 -Day 2`.
 5. Add the day to the puzzles table in the root `README.md`, with a short, plain
    description of the puzzle.
