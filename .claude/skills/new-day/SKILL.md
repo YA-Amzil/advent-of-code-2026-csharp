@@ -47,7 +47,14 @@ Below, `02` and `BridgeRepair` stand for the actual day and title.
    ```markdown
    # Day 2 — Bridge Repair
 
-   Puzzle: https://adventofcode.com/2026/day/2
+   ## Puzzle
+
+   [Day 2 on adventofcode.com](https://adventofcode.com/2026/day/2)
+
+   | Part | Question | Answer |
+   |:----:|----------|-------:|
+   | 1 | | |
+   | 2 | | |
 
    ## Approach
 

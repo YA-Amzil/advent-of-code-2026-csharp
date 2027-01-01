@@ -19,8 +19,9 @@ branch. Below, `day-02-bridge-repair` stands for that branch.
    to the solution, ask whether to commit them first.
 2. **Verify:** `dotnet build` succeeds without warnings, and
    `dotnet run --project src/Day02-BridgeRepair` prints the answers.
-3. **Complete the notes.** Make sure the day's `README.md` has its Approach, Complexity and
-   Lessons learned filled in for every solved part. Fill in the stars in the root `README.md`
+3. **Complete the notes.** Make sure the day's `README.md` has the question and accepted
+   answer of every solved part in its Puzzle table, and its Approach, Complexity and Lessons
+   learned filled in for every solved part. Fill in the stars in the root `README.md`
    Progress table (`⭐` or `⭐⭐`). Commit: `docs(day02): complete notes and progress`.
 4. **Land the branch** with a linear history; never create a merge commit:
 

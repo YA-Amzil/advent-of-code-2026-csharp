@@ -60,7 +60,8 @@ By hand:
    ```
 
 3. Add `sample-input-part1.txt` with the example from the puzzle text, and a `README.md`
-   that follows the Day 1 layout (Approach, Complexity, Lessons learned).
+   that follows the Day 1 layout (Puzzle, Approach, Complexity, Lessons learned). The Puzzle
+   section holds each part's question, in your own words, and its accepted answer.
 4. Download the input: `./powershell/get-input.ps1 -Day 2`.
 5. Add the day to the Progress table in the root `README.md`.
 
