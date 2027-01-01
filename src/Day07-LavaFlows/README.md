@@ -9,6 +9,22 @@
 | 1 | What are the coordinates of the SHOVEL, according to the location descriptions? | **`14174,16656`** |
 | 2 | What are the coordinates of the location named X? | **`11427,19352`** |
 
+## Algorithm
+
+**Used:** repeat until nothing changes (part 1) and Gauss–Jordan elimination (part 2).
+Part 1 sweeps through all descriptions and fills in every location whose inputs are known,
+until a sweep finds nothing new. Part 2 turns every description into a linear equation and
+solves them all together, with exact `BigInteger` arithmetic.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Part 1: recursion from the SHOVEL | Worse | Needs extra code for cycles and for locations described several times. |
+| Part 1: topological sort | Faster, more complex | Visits each description once, but is harder with repeated descriptions. |
+| Part 2: elimination with `double` | Worse | Rounding errors can give a slightly wrong coordinate. |
+| Part 2: keep solving one unknown at a time | Does not work | It gets stuck: X only follows from several equations together. |
+
+**Verdict:** both choices are the simplest ones that are correct for this messy input.
+
 ## Approach
 
 **Part 1:** each instruction describes a location in one of three ways: a fixed position, a

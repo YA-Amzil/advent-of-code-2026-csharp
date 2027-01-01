@@ -9,6 +9,21 @@
 | 1 | What is the total of the fewest printer instructions needed to reprint each barcode? | **`7990`** |
 | 2 | How many instructions does the printer need for the one long barcode made by joining all lines? | **`1729`** |
 
+## Algorithm
+
+**Used:** try repeat lengths from short to long. For length L, all positions with the same
+`position mod L` must ask for the same color, and `?` accepts any color. The first length that
+fits is the answer. Part 2 joins the lines into one barcode and asks the same question.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Compare each position with the one L earlier | Wrong | `o?v` would pass for L = 1, although `o` and `v` clash. |
+| KMP (prefix function) to find the shortest repeat | Does not fit | Very fast, but cannot handle the unreadable `?` positions. |
+| Check only lengths that divide the barcode length | Wrong | The barcode does not have to end on a full repeat. |
+
+**Verdict:** the current solution is the right fit: at most 400 million cheap checks is fast
+enough in C#.
+
 ## Approach
 
 **Part 1:** the printer repeats its instructions, so the question per barcode is: what is the

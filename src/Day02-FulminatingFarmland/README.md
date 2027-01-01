@@ -9,6 +9,21 @@
 | 1 | How far does the robot travel when it follows the program as written? | **`3268`** |
 | 2 | How far does it travel once the program is rearranged so that every move is as long as possible? | **`5575`** |
 
+## Algorithm
+
+**Used:** arithmetic on a cycle (part 1) and a greedy choice (part 2). The waypoint colors
+repeat every six, so the distance to the next waypoint of a color is a simple calculation with
+`%`, no position needed. Part 2 picks, at every move, the longest move that is still possible.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Walk along a real line of waypoints | Worse | Gives the same answer, but needs a growing position and more code. |
+| Try every order of the instructions | Much worse | The number of orders is astronomically large. |
+| Dynamic programming over the remaining instructions | Safer, much more work | Would prove the longest total, where greedy is not proven in general. The accepted answer shows greedy was right here. |
+
+**Verdict:** greedy is simple and was correct for this puzzle; dynamic programming would only
+be worth it if greedy gave a wrong answer.
+
 ## Approach
 
 **Part 1:** the waypoints repeat a fixed cycle of six colors, so the robot's exact position

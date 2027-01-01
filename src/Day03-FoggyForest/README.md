@@ -9,6 +9,21 @@
 | 1 | How many squares with sides along the grid lines have a tree on all four corners? | **`349`** |
 | 2 | How many squares at any angle have a tree on all four corners? | **`1862`** |
 
+## Algorithm
+
+**Used:** brute force from a fixed corner. For every tree, try every square that has that tree
+as its starting corner and check the other three corners. Part 2 describes a tilted square by
+one side `(across, down)`; a quarter turn gives the next side.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Try every group of four trees | Much worse | About 1,500⁴ groups: far too many. |
+| Take every pair of trees as one side and look up the other two corners in a `HashSet` | About the same | Fewer checks, but every square is found several times and has to be divided out. |
+| Count squares with a formula per row | Only works for part 1 | Cannot handle tilted squares. |
+
+**Verdict:** the current solution is simple and takes well under a second, so a cleverer one
+would not be worth it.
+
 ## Approach
 
 **Part 1:** brute force from the top-left corner. Every square has exactly one top-left

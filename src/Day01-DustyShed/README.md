@@ -9,6 +9,20 @@
 | 1 | Which three IDs appear most often in the list, multiplied together? | **`51261734`** |
 | 2 | Which three IDs appear least often in the list, multiplied together? | **`317759715`** |
 
+## Algorithm
+
+**Used:** counting with a dictionary, then sorting. `CountBy` counts how often each ID
+appears in one pass. Sorting those counts puts the most common IDs first (part 1) or the least
+common first (part 2), and the first three are multiplied.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| `GroupBy` and `Count` | The same | Gives the same result; it is the older way to write it. |
+| Keep only the top three while counting | Slightly faster, harder to read | Avoids sorting every count, but saves only microseconds here. |
+| Count each ID by scanning the whole list again | Worse | Checks every line for every ID, O(n²) instead of O(n). |
+
+**Verdict:** the current solution is the right fit: short, clear and fast enough.
+
 ## Approach
 
 Both parts start the same way: count how often each ID appears in the list (`CountBy`).

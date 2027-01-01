@@ -9,6 +9,22 @@
 | 1 | Which location ID does the program give for item number 2026? | **`14666648`** |
 | 2 | How many location IDs does the program turn into item number 2026? | **`242697312013440`** |
 
+## Algorithm
+
+**Used:** an interpreter (part 1) and running the program backwards on ranges (part 2).
+Part 1 parses every line into an operation and a condition, then runs them in order. Part 2
+starts from 2026 and undoes the instructions from last to first, keeping the possible values as
+ranges, because there are far too many to list one by one.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Part 2: single values backwards | Much worse | Correct for the example, but never finishes: there are 243 trillion answers. |
+| Part 2: try every location ID | Impossible | Location IDs have no limit. |
+| Part 2: ranges forwards, tracking how each range was changed | Worse | Works, but pieces with different changes cannot be joined, so the list grows larger. |
+
+**Verdict:** ranges backwards is the right fit: the same simple idea as single values, but it
+counts trillions of values at once.
+
 ## Approach
 
 **Part 1:** a small interpreter. Each line is parsed once into an `Instruction` with an

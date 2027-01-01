@@ -9,6 +9,21 @@
 | 1 | What is the ID of the light in the middle of the square grid of lights? | **`1492`** |
 | 2 | Where is light 2026 once lights 1, 2 and 3 are placed at their given coordinates? | **`46,48`** |
 
+## Algorithm
+
+**Used:** graph algorithms. Part 1 peels the grid like an onion: lights with fewer than four
+neighbours are on the edge, so removing them again and again leaves the middle light. Part 2
+uses two breadth-first searches from two corners to rebuild every light's position, then solves
+two small equations (Cramer's rule) to rotate and place the grid.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Part 1: BFS from the four corners, pick the light equally far from all | The same | Works just as well; it was used to check the answer. |
+| Part 2: try all 8 rotations and flips | Worse | More trial code, and it assumes the lights are exactly 1 apart. |
+| Part 2: rebuild positions from neighbour counts only | Harder | Possible, but working outwards from the corners is much more code. |
+
+**Verdict:** the current solution is clear and handles any rotation, flip and spacing at once.
+
 ## Approach
 
 **Part 1:** build an undirected graph (each light mapped to the set of lights it is wired to,

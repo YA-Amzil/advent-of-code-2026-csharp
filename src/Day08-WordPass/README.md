@@ -9,6 +9,21 @@
 | 1 | Which letters form the password, once the seed text has been extended far enough? | **`hgtdcwscvstdcvhg`** |
 | 2 | What is the password now that it starts 100 trillion letters further along? | **`tsvcwshgcdcwshgt`** |
 
+## Algorithm
+
+**Used:** simulation (part 1) and tracing back (part 2). Part 1 builds the text step by step
+with a `StringBuilder`. In part 2 the text is far too long to build, so every letter of the
+password is traced back: each letter is a copy of an earlier one, so jump to where it was copied
+from until you land in the seed.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Part 2: simulate 100 trillion letters | Impossible | Would need at least 100 terabytes of memory. |
+| Part 2: binary search instead of a square root to find the step | The same, a bit safer | Avoids floating point completely, at the cost of a few more lines. |
+| Part 2: recursion instead of a loop | The same | Reads well, but a loop cannot run out of stack. |
+
+**Verdict:** tracing back is the key idea and the right fit; the rest is a matter of taste.
+
 ## Approach
 
 **Part 1:** simulate. Start a `StringBuilder` with the seed; on step N, take the N letters that

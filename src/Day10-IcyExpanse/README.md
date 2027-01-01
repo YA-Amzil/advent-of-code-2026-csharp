@@ -9,6 +9,23 @@
 | 1 | What is the product, over all regions, of the fewest instructions to move every robot into its own shelter? | **`35693199360`** |
 | 2 | What is that product when every instruction goes to all robots in a region at once? | **`881654400`** |
 
+## Algorithm
+
+**Used:** BFS plus dynamic programming over sets (part 1) and A* search (part 2). Part 1
+measures each robot's distance to every shelter, then finds the cheapest way to give every robot
+its own shelter, remembering only the cheapest cost per set of taken shelters. Part 2 searches
+all robot positions together, always trying the most promising positions first.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Part 1: send every robot to its nearest shelter | Wrong | Two robots can want the same shelter. |
+| Part 1: try every assignment | Much worse | 12! = 479 million orders for 12 robots. |
+| Part 1: Hungarian algorithm | Better for many robots | Fast for hundreds of robots, but much harder to write and explain. |
+| Part 2: plain BFS | Much worse | 74 million positions and over 3 minutes, against 38,516 and 0.2 s. |
+| Part 2: a better estimate (pairs of robots) | Fewer positions, more code | Not needed: A* is already fast. |
+
+**Verdict:** both choices are the simplest ones that are fast enough.
+
 ## Approach
 
 **Part 1:** shortest paths plus an assignment problem, solved per region.

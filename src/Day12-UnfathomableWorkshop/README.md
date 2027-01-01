@@ -9,6 +9,21 @@
 | 1 | How many steps does the shortest route take from the left column to the right column of the fully expanded workshop? | **`882507599436548`** |
 | 2 | No puzzle: the last star comes with collecting all the others. | — |
 
+## Algorithm
+
+**Used:** summaries per level, with Dijkstra's algorithm. The map is made of copies of only 36
+kinds of block, so each kind is summarised by the fewest steps between its doors and edges.
+Each level is worked out from the level below, instead of building the map.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Search the whole map | Impossible | About 3.8 × 10²⁵ tiles. |
+| Summaries with every door along each side | Exact, but far too large | 19⁸ doors per side at the top level. |
+| Spot a pattern in the answers per level | Worse | Guessing: the answers grow by a slightly different factor at every level, so extrapolating is unreliable. |
+
+**Verdict:** the current solution is the only practical one found. It assumes that routes pass
+between blocks through their middle doors; that is tested against exact searches, not proven.
+
 ## Approach
 
 **Part 1:** the final map is 19^10 tiles wide, far too big to build. But it consists of copies

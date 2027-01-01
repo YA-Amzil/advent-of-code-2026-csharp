@@ -9,6 +9,23 @@
 | 1 | How many microseconds does it take to print every trace whose shape can be deduced? | **`8032178477`** |
 | 2 | How many microseconds does it take to print the whole board, repaired into a single closed loop? | **`8716481185`** |
 
+## Algorithm
+
+**Used:** constraint propagation. Every tile keeps the shapes it could still be, and shapes
+that a neighbour cannot agree with are ruled out, until nothing changes (like solving a sudoku).
+Part 2 adds one rule: two tiles of the same circuit may not be connected again, because that
+would close the loop too early.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Rescan the whole board until nothing changes | Slower, simpler | Works, but repeats a lot of work instead of rechecking only neighbours. |
+| Part 1: reason about the whole board at once | Wrong for this puzzle | Finds more tiles, but the example shows only neighbour deductions count. |
+| Part 2: guess and backtrack | More general, more code | Also solves boards that need guessing, but can become very slow. |
+| Part 2: union-find for the circuits | Faster, more complex | Avoids renumbering the circuits every round. |
+
+**Verdict:** propagation is the right fit: it never guesses, so the repaired board is also the
+only possible one.
+
 ## Approach
 
 **Part 1:** constraint propagation. Every tile holds the shapes it could still be: one for a

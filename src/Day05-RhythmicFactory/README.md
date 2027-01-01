@@ -9,6 +9,21 @@
 | 1 | What is the sum of every number the screen can show after at most three button presses? | **`21013`** |
 | 2 | What is that sum with any number of presses, on a screen that shows at most 9,999? | **`39895704`** |
 
+## Algorithm
+
+**Used:** breadth-first search (BFS) over screen values. Start from 0, press every button on
+the numbers found in the previous round, and keep all numbers in a `HashSet` so each one is
+expanded only once. Part 2 stops by itself, because the screen has only 10,000 values.
+
+| Alternative | Compared with the current solution | Why |
+|---|---|---|
+| Try every sequence of presses (recursion) | Worse | Fine for 3 presses, but never ends for part 2 without remembering visited numbers. |
+| A `bool[10000]` instead of a `HashSet` for part 2 | Slightly faster | Less memory and no hashing, but only works because the screen is small. |
+| Depth-first search with a visited set | The same | Finds the same numbers; BFS matches "per press" more naturally. |
+
+**Verdict:** BFS with a `HashSet` is the standard tool for "which states can I reach?", and it is
+the right fit here.
+
 ## Approach
 
 **Part 1:** a breadth-first search over screen values. Start from `{0}`; in each of the three
