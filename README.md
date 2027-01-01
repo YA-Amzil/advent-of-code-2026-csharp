@@ -9,6 +9,10 @@ be easy to read rather than as short or as fast as possible.
 
 **Result: all 24 stars.**
 
+<p align="center">
+  <img src="docs/calendar.svg" alt="My Advent of Code 2026 calendar: a small picture for each of the 12 days, each with two stars">
+</p>
+
 ## The puzzles
 
 Every day has its own folder. Click a puzzle to see the code and its notes: the question and

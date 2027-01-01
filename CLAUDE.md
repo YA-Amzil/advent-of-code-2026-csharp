@@ -19,7 +19,9 @@ AdventOfCode2026.slnx          Solution with one project per day
 Directory.Build.props          Shared settings: net11.0, nullable, warnings as errors
 Directory.Build.targets        Copies *.txt inputs next to the compiled app
 global.json                    Pins the .NET SDK version
+docs/calendar.svg              Animated calendar in the README, made by make-calendar.ps1
 powershell/get-input.ps1       Downloads a day's personal puzzle input
+powershell/make-calendar.ps1   Draws docs/calendar.svg; edit its art and run it again
 src/
   DayNN-PuzzleTitle/
     DayNN-PuzzleTitle.csproj   One line: <Project Sdk="Microsoft.NET.Sdk" />
