@@ -10,7 +10,14 @@ be easy to read rather than as short or as fast as possible.
 **Result: all 24 stars.**
 
 <p align="center">
-  <img src="docs/calendar.svg" alt="My Advent of Code 2026 calendar: a small picture for each of the 12 days, each with two stars">
+  <a href="https://adventofcode.com/2026">
+    <img src="docs/calendar.svg" alt="My winter calendar for Advent of Code 2026: a small picture for each of the 12 days, each with two stars, and a train winding through the landscape">
+  </a>
+</p>
+
+<p align="center">
+  I drew this calendar myself. The real puzzles are on
+  <a href="https://adventofcode.com/2026">adventofcode.com/2026</a>.
 </p>
 
 ## The puzzles
