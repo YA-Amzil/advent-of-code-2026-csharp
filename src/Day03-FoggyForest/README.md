@@ -24,6 +24,15 @@ one side `(across, down)`; a quarter turn gives the next side.
 **Verdict:** the current solution is simple and takes well under a second, so a cleverer one
 would not be worth it.
 
+## In practice
+
+- **Rotating with vectors:** turning `(x, y)` a quarter turn into `(-y, x)` is everyday work in
+  games and graphics, for rotating a sprite, a Tetris block or a building on a map.
+- **Finding shapes in a grid:** image processing and computer vision look for corners and
+  squares in pixels, for example to find a QR code in a photo.
+- **Counting each thing once by choosing a fixed anchor:** useful whenever duplicates sneak in,
+  such as detecting duplicate records or pairs of users who are both friends of each other.
+
 ## Approach
 
 **Part 1:** brute force from the top-left corner. Every square has exactly one top-left

@@ -26,6 +26,21 @@ would close the loop too early.
 **Verdict:** propagation is the right fit: it never guesses, so the repaired board is also the
 only possible one.
 
+## In practice
+
+Constraint propagation is used wherever choices limit each other:
+
+- **Scheduling:** school timetables, staff rosters and booking meeting rooms, where one choice
+  rules out others.
+- **Product configurators:** when you build a car or a laptop online, choosing one option
+  disables options that do not fit with it.
+- **Dependency resolution:** NuGet and other package managers narrow down which versions of
+  each package still fit together.
+- **Sudoku solvers and type inference:** the F# compiler works out the type of every value by
+  narrowing down what it can still be, without you writing the types.
+- **Keeping track of what is connected** (the circuits in part 2): network design, and
+  detecting loops in a chain of references.
+
 ## Approach
 
 **Part 1:** constraint propagation. Every tile holds the shapes it could still be: one for a

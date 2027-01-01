@@ -24,6 +24,17 @@ repeat every six, so the distance to the next waypoint of a color is a simple ca
 **Verdict:** greedy is simple and was correct for this puzzle; dynamic programming would only
 be worth it if greedy gave a wrong answer.
 
+## In practice
+
+- **Arithmetic on a cycle (`%`)** appears wherever something repeats: days of the week, shift
+  rotations, a clock, or round-robin load balancing that sends each request to the next server
+  in turn. A circular buffer, used for the last 100 log lines for example, finds its next slot
+  with `index % size`.
+- **Greedy choices** are used when a quick, good answer is enough: giving change with as few
+  coins as possible, filling a delivery van with the largest packages first, or planning the
+  most meetings in one room. Always check that greedy really gives the best answer for your
+  case, because it does not always.
+
 ## Approach
 
 **Part 1:** the waypoints repeat a fixed cycle of six colors, so the robot's exact position

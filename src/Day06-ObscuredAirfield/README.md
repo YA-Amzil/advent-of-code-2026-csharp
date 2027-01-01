@@ -24,6 +24,16 @@ two small equations (Cramer's rule) to rotate and place the grid.
 
 **Verdict:** the current solution is clear and handles any rotation, flip and spacing at once.
 
+## In practice
+
+- **Rebuilding a layout from connections:** network tools draw a map of servers and switches
+  from which device is connected to which, just as the grid was rebuilt from its wires here.
+- **Aligning maps and images:** a scanned map or a drone photo is placed on real coordinates
+  with a few known points, exactly like lights 1, 2 and 3 here. The same maths stitches photos
+  into a panorama.
+- **Graphics transformations:** rotating, flipping and scaling are small matrix calculations,
+  used in every game engine, CAD program and photo editor.
+
 ## Approach
 
 **Part 1:** build an undirected graph (each light mapped to the set of lights it is wired to,

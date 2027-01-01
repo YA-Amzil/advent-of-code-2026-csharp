@@ -24,6 +24,18 @@ fits is the answer. Part 2 joins the lines into one barcode and asks the same qu
 **Verdict:** the current solution is the right fit: at most 400 million cheap checks is fast
 enough in C#.
 
+## In practice
+
+Finding the shortest repeating pattern is useful wherever data repeats:
+
+- **Compression:** storing a repeating block once plus "repeat N times" instead of the whole
+  data.
+- **Sensor data and monitoring:** finding the cycle in measurements, such as a daily pattern in
+  website traffic or a machine that vibrates in a fixed rhythm.
+- **Signals and barcodes:** decoding a signal in which parts were lost, just like the
+  unreadable `?` positions here. Wildcards that match anything are also how missing data is
+  handled in data cleaning.
+
 ## Approach
 
 **Part 1:** the printer repeats its instructions, so the question per barcode is: what is the

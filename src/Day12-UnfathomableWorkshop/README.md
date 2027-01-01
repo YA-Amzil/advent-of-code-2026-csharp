@@ -24,6 +24,18 @@ Each level is worked out from the level below, instead of building the map.
 **Verdict:** the current solution is the only practical one found. It assumes that routes pass
 between blocks through their middle doors; that is tested against exact searches, not proven.
 
+## In practice
+
+- **Dijkstra's algorithm:** the classic way to find the shortest route when steps have different
+  lengths. Navigation apps use it, and routers on the internet use it (the OSPF protocol) to
+  send data along the fastest path.
+- **Summaries of repeated parts:** large route planners do not search every street. They
+  precompute the distances across regions and motorways once, and reuse them, like the block
+  summaries here. Games use the same idea on big maps (hierarchical pathfinding).
+- **Reusing work for identical parts:** whenever the same structure appears many times, compute
+  its result once and reuse it (memoization). Chip design, 3D scenes with many identical
+  objects, and caching in web applications all rely on this.
+
 ## Approach
 
 **Part 1:** the final map is 19^10 tiles wide, far too big to build. But it consists of copies

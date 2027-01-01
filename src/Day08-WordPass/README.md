@@ -24,6 +24,17 @@ from until you land in the seed.
 
 **Verdict:** tracing back is the key idea and the right fit; the rest is a matter of taste.
 
+## In practice
+
+- **Calculate only what you need:** instead of building something huge, work out just the part
+  you are asked for. A list in a UI that shows a million rows loads only the visible ones, and
+  a report page loads only page 3 of the results.
+- **Tracing back to the origin:** following "this came from there" until you reach the source.
+  Examples are following URL redirects, resolving a chain of shortcuts or symbolic links, and
+  `git blame` showing where a line of code came from.
+- **Simulation** (part 1) is the honest first step: it is easy to trust, and a perfect test
+  for a cleverer version.
+
 ## Approach
 
 **Part 1:** simulate. Start a `StringBuilder` with the seed; on step N, take the N letters that

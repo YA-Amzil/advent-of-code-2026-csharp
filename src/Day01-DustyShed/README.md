@@ -23,6 +23,18 @@ common first (part 2), and the first three are multiplied.
 
 **Verdict:** the current solution is the right fit: short, clear and fast enough.
 
+## In practice
+
+Counting and sorting is one of the most common things business software does:
+
+- **Top-N reports:** the best-selling products, the most visited pages, the customers with the
+  most orders. In SQL this is `GROUP BY … ORDER BY COUNT(*) DESC`, in C# `CountBy` and
+  `OrderByDescending`.
+- **Finding problems in logs:** which error messages occur most often, so you fix the biggest
+  problem first.
+- **The least common items:** features almost nobody uses, products that hardly sell, or rare
+  values that may be typing errors in imported data.
+
 ## Approach
 
 Both parts start the same way: count how often each ID appears in the list (`CountBy`).

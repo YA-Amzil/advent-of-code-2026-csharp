@@ -26,6 +26,18 @@ all robot positions together, always trying the most promising positions first.
 
 **Verdict:** both choices are the simplest ones that are fast enough.
 
+## In practice
+
+- **The assignment problem:** giving drivers to orders in a delivery or taxi app, tasks to
+  employees, or patients to available doctors, so that the total time or cost is as low as
+  possible.
+- **A\* search:** route planning in navigation apps, characters finding their way in games, and
+  robots driving through a warehouse. The estimate ("as the crow flies") is what makes it fast.
+- **Breadth-first search on a grid:** the shortest way through a maze or a building, when every
+  step costs the same.
+- **Many robots at once** (part 2) is a real problem in automated warehouses, where hundreds of
+  robots move at the same time.
+
 ## Approach
 
 **Part 1:** shortest paths plus an assignment problem, solved per region.

@@ -24,6 +24,18 @@ expanded only once. Part 2 stops by itself, because the screen has only 10,000 v
 **Verdict:** BFS with a `HashSet` is the standard tool for "which states can I reach?", and it is
 the right fit here.
 
+## In practice
+
+Breadth-first search answers "which states can I reach from here?":
+
+- **Social networks:** friends of friends, or "people within three steps of you" on LinkedIn.
+- **Web crawlers:** visit every page reachable from a start page, with a set of visited pages
+  so no page is visited twice.
+- **State machines:** check which statuses an order can reach (new, paid, shipped, returned),
+  or find screens in an app that users can never reach.
+- **Shortest routes when every step costs the same:** the fewest clicks to a page, or the
+  fewest moves in a game.
+
 ## Approach
 
 **Part 1:** a breadth-first search over screen values. Start from `{0}`; in each of the three

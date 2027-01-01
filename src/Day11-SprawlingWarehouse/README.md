@@ -25,6 +25,17 @@ ranges, because there are far too many to list one by one.
 **Verdict:** ranges backwards is the right fit: the same simple idea as single values, but it
 counts trillions of values at once.
 
+## In practice
+
+- **Interpreters:** rule engines and workflow tools run rules written by users, such as "give 10%
+  discount if the order is over €100". Calculators, scripting languages and configuration
+  languages work the same way: parse first, then run.
+- **Reasoning with ranges:** many business questions are about ranges, not single values. Which
+  ages get a discount? Which IP addresses does a firewall rule cover? Which times are still free
+  in a calendar? Merging overlapping ranges is exactly how free time slots are found.
+- **Working backwards from a result:** testers use it to find the boundary values that lead to
+  each outcome, and compilers use range analysis to skip array bounds checks that can never fail.
+
 ## Approach
 
 **Part 1:** a small interpreter. Each line is parsed once into an `Instruction` with an

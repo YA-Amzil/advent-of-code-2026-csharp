@@ -25,6 +25,17 @@ solves them all together, with exact `BigInteger` arithmetic.
 
 **Verdict:** both choices are the simplest ones that are correct for this messy input.
 
+## In practice
+
+- **Repeat until nothing changes:** this is how a spreadsheet recalculates. Cells depend on
+  other cells, and values are filled in once their inputs are known. Build tools such as
+  MSBuild and package managers resolve dependencies in the same spirit.
+- **Solving linear equations (Gaussian elimination):** used in engineering and science, for
+  example to calculate currents in an electrical circuit, forces in a bridge, or a position from
+  several measurements. Libraries such as Math.NET Numerics do this for you.
+- **Exact arithmetic:** financial software avoids `double` for money because of rounding
+  errors, for the same reason this solution uses `BigInteger`.
+
 ## Approach
 
 **Part 1:** each instruction describes a location in one of three ways: a fixed position, a
