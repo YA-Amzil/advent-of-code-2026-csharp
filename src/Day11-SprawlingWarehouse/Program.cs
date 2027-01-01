@@ -1,6 +1,6 @@
 const long ItemNumber = 2026;
 
-var sample = ReadInput("sample-input.txt");
+var sample = ReadInput("sample-input-part1.txt");
 var input = ReadInput("input.txt");
 
 Console.WriteLine($"The answer to part 1 of the sample is: {SolvePartOne(sample)}");

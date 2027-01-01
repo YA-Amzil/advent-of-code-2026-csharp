@@ -1,4 +1,4 @@
-﻿var sample = ReadInput("sample-input.txt");
+﻿var sample = ReadInput("sample-input-part1.txt");
 var input = ReadInput("input.txt");
 
 // Part 2 places lights 1, 2 and 3 at known coordinates; the example uses its own, smaller ones.

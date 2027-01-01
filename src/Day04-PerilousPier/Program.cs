@@ -1,4 +1,4 @@
-﻿var samplePartOne = ReadInput("sample-input.txt");
+﻿var samplePartOne = ReadInput("sample-input-part1.txt");
 var samplePartTwo = ReadInput("sample-input-part2.txt");
 var input = ReadInput("input.txt");
 

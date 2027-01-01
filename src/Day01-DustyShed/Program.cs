@@ -1,4 +1,4 @@
-var sample = ReadInput("sample-input.txt");
+var sample = ReadInput("sample-input-part1.txt");
 var input = ReadInput("input.txt");
 
 if (input.Length == 0)

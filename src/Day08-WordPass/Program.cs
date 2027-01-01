@@ -3,7 +3,7 @@
 // Part 2's security change: the password now starts this many letters further along.
 const long PasswordStartShift = 100_000_000_000_000;
 
-var sample = ReadInput("sample-input.txt");
+var sample = ReadInput("sample-input-part1.txt");
 var input = ReadInput("input.txt");
 
 Console.WriteLine($"The answer to part 1 of the sample is: {SolvePartOne(sample)}");
