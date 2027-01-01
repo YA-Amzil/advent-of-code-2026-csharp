@@ -65,7 +65,8 @@ By hand:
    The Algorithm section names the algorithm used, in plain words, and compares it with
    alternatives in a table: better, the same or worse, and why.
 4. Download the input: `./powershell/get-input.ps1 -Day 2`.
-5. Add the day to the Progress table in the root `README.md`.
+5. Add the day to the puzzles table in the root `README.md`, with a short, plain
+   description of the puzzle.
 
 ## 5. Puzzle inputs and secrets
 
@@ -168,7 +169,7 @@ conventions in this file.
 
 | Skill | Invoke | Purpose |
 |---|---|---|
-| **new-day** | `/new-day <day> <PuzzleTitle>` | Creates the day's branch, project, README, sample input, downloaded input and Progress row (section 4) |
+| **new-day** | `/new-day <day> <PuzzleTitle>` | Creates the day's branch, project, README, sample input, downloaded input and puzzles table row (section 4) |
 | **solve** | `/solve [day] [part]` | Solves a puzzle part in the mentor answer format, checking the sample answer before the real input (section 6) |
 | **review-day** | `/review-day [day]` | Reviews a day's solution like a senior developer in a pull request, with a score out of 10 |
 | **finish-day** | `/finish-day [day]` | Completes the notes and stars, then lands the day's branch on `main` with a fast-forward merge (section 7) |

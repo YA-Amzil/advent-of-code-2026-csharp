@@ -1,6 +1,6 @@
 ---
 name: new-day
-description: Scaffold a new Advent of Code 2026 day - branch, project, README, sample input, downloaded input and Progress row. Usage: /new-day <day> <PuzzleTitle>
+description: Scaffold a new Advent of Code 2026 day - branch, project, README, sample input, downloaded input and puzzles table row. Usage: /new-day <day> <PuzzleTitle>
 argument-hint: <day 1-12> <PuzzleTitle>
 disable-model-invocation: true
 ---
@@ -69,8 +69,9 @@ Below, `02` and `BridgeRepair` stand for the actual day and title.
    the puzzle text into it. Never invent sample data.
 7. **Download the input:** `./powershell/get-input.ps1 -Day 2`. If it fails (puzzle not
    unlocked yet, missing or expired cookie), report the message and carry on.
-8. **Add a Progress row** to the root `README.md`, in day order:
-   `| 2 | [Bridge Repair](src/Day02-BridgeRepair) | |`
+8. **Add a row to the puzzles table** in the root `README.md`, in day order, with a short,
+   plain description of the puzzle in your own words:
+   `| 2 | [Bridge Repair](src/Day02-BridgeRepair) | <what the puzzle is about, in one line> | |`
 9. **Build:** `dotnet build`. It must succeed without warnings.
 10. **Commit** everything except `input.txt` (it is git-ignored):
     `chore(day02): scaffold bridge repair project`.
