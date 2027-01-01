@@ -42,8 +42,10 @@ score out of 10. State the real-input answer clearly, and remind the user that o
 adventofcode.com can confirm it: they submit it themselves. Never submit answers automatically.
 
 Then fill in the day's `README.md`: this part's question in the Puzzle table, in one sentence
-of your own words, then Approach and Complexity for this part, plus any Lessons learned worth
-remembering. Do not copy the puzzle text into the repository.
+of your own words; the Algorithm section, naming the algorithm used in plain words, with a
+table of alternatives (better, the same or worse, and why) and a one-line verdict; then
+Approach and Complexity for this part, plus any Lessons learned worth remembering. Do not copy
+the puzzle text into the repository.
 
 Once the user confirms the answer was accepted, add it to the Puzzle table as **`answer`**,
 then commit the code and notes together: `feat(dayNN): solve part 1` (or `part 2`).
