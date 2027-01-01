@@ -18,8 +18,9 @@ the user pasted, and the current `day-NN-*` branch to find the day.
    `/new-day` first and stop.
 2. Make sure you have the puzzle description for this part. If not, ask the user to paste it.
    Do not guess the rules.
-3. Make sure `sample-input.txt` contains the example input and that you know the expected
-   example answer from the puzzle text. If the example for part 2 differs, ask the user for it.
+3. Make sure `sample-input-part1.txt` contains the example input and that you know the
+   expected example answer from the puzzle text. If the example for part 2 differs, ask the
+   user for it and save it as `sample-input-part2.txt`; otherwise part 2 uses the part 1 file.
 4. Check that `input.txt` is not empty; if it is, run `./powershell/get-input.ps1 -Day N`.
 
 ## Writing the solution

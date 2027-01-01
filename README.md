@@ -10,10 +10,11 @@ Each day is a small, self-contained console app with its own notes.
 ```text
 src/
   Day01-DustyShed/
-    Program.cs           # Solution for both parts
-    README.md            # Approach, complexity and lessons learned
-    sample-input.txt     # Example from the puzzle description
-    input.txt            # Personal puzzle input (not committed)
+    Program.cs               # Solution for both parts
+    README.md                # Approach, complexity and lessons learned
+    sample-input-part1.txt   # Example from the puzzle description
+    sample-input-part2.txt   # Only when part 2 has a different example
+    input.txt                # Personal puzzle input (not committed)
 ```
 
 ## Running a solution

@@ -30,7 +30,7 @@ Below, `02` and `BridgeRepair` stand for the actual day and title.
 4. **Replace `Program.cs`** with this starting point:
 
    ```csharp
-   var sample = ReadInput("sample-input.txt");
+   var sample = ReadInput("sample-input-part1.txt");
    var input = ReadInput("input.txt");
 
    Console.WriteLine($"The answer to part 1 of the sample is: {SolvePartOne(sample)}");
@@ -56,8 +56,8 @@ Below, `02` and `BridgeRepair` stand for the actual day and title.
    ## Lessons learned
    ```
 
-6. **Create an empty `sample-input.txt`.** Ask the user to paste the example input from the
-   puzzle text into it. Never invent sample data.
+6. **Create an empty `sample-input-part1.txt`.** Ask the user to paste the example input from
+   the puzzle text into it. Never invent sample data.
 7. **Download the input:** `./powershell/get-input.ps1 -Day 2`. If it fails (puzzle not
    unlocked yet, missing or expired cookie), report the message and carry on.
 8. **Add a Progress row** to the root `README.md`, in day order:

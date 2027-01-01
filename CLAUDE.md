@@ -25,7 +25,8 @@ src/
     DayNN-PuzzleTitle.csproj   One line: <Project Sdk="Microsoft.NET.Sdk" />
     Program.cs                 Solution for both parts (top-level statements)
     README.md                  Approach, complexity and lessons learned
-    sample-input.txt           Example input from the puzzle text (committed)
+    sample-input-part1.txt     Example input from the puzzle text (committed)
+    sample-input-part2.txt     Only when part 2 has a different example (committed)
     input.txt                  Personal puzzle input (git-ignored)
 ```
 
@@ -58,8 +59,8 @@ By hand:
    dotnet sln AdventOfCode2026.slnx add src/Day02-BridgeRepair/Day02-BridgeRepair.csproj
    ```
 
-3. Add `sample-input.txt` with the example from the puzzle text, and a `README.md` that
-   follows the Day 1 layout (Approach, Complexity, Lessons learned).
+3. Add `sample-input-part1.txt` with the example from the puzzle text, and a `README.md`
+   that follows the Day 1 layout (Approach, Complexity, Lessons learned).
 4. Download the input: `./powershell/get-input.ps1 -Day 2`.
 5. Add the day to the Progress table in the root `README.md`.
 
@@ -78,8 +79,9 @@ By hand:
 - `Program.cs` uses top-level statements with `static` local functions `SolvePartOne` and
   `SolvePartTwo`. They take the input lines and return the answer as a `long`, since puzzle
   answers often overflow an `int`.
-- Check each part against `sample-input.txt` and the example answer from the puzzle text
-  before running it on the real input.
+- Check each part against its example and the example answer from the puzzle text before
+  running it on the real input. Part 1 reads `sample-input-part1.txt`. Part 2 reads
+  `sample-input-part2.txt` if its example is different, and otherwise the part 1 file.
 - Print each answer on its own clearly labelled line, for example
   `The answer to part 1 of the puzzle is: 12345`.
 - Prioritize readability and maintainability over clever tricks; no code golf and no
