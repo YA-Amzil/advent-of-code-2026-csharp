@@ -1,6 +1,13 @@
 # Day 9 — Peaceful Parlor
 
-Puzzle: https://adventofcode.com/2026/day/9
+## Puzzle
+
+[Day 9 on adventofcode.com](https://adventofcode.com/2026/day/9)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | How many microseconds does it take to print every trace whose shape can be deduced? | **`8032178477`** |
+| 2 | How many microseconds does it take to print the whole board, repaired into a single closed loop? | **`8716481185`** |
 
 ## Approach
 

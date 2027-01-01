@@ -1,6 +1,13 @@
 # Day 8 — Word Pass
 
-Puzzle: https://adventofcode.com/2026/day/8
+## Puzzle
+
+[Day 8 on adventofcode.com](https://adventofcode.com/2026/day/8)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | Which letters form the password, once the seed text has been extended far enough? | **`hgtdcwscvstdcvhg`** |
+| 2 | What is the password now that it starts 100 trillion letters further along? | **`tsvcwshgcdcwshgt`** |
 
 ## Approach
 

@@ -1,6 +1,13 @@
 # Day 5 — Rhythmic Factory
 
-Puzzle: https://adventofcode.com/2026/day/5
+## Puzzle
+
+[Day 5 on adventofcode.com](https://adventofcode.com/2026/day/5)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | What is the sum of every number the screen can show after at most three button presses? | **`21013`** |
+| 2 | What is that sum with any number of presses, on a screen that shows at most 9,999? | **`39895704`** |
 
 ## Approach
 

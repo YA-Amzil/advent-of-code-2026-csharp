@@ -1,6 +1,13 @@
 # Day 1 — Dusty Shed
 
-Puzzle: https://adventofcode.com/2026/day/1
+## Puzzle
+
+[Day 1 on adventofcode.com](https://adventofcode.com/2026/day/1)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | Which three IDs appear most often in the list, multiplied together? | **`51261734`** |
+| 2 | Which three IDs appear least often in the list, multiplied together? | **`317759715`** |
 
 ## Approach
 

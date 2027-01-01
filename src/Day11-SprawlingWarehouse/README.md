@@ -1,6 +1,13 @@
 # Day 11 — Sprawling Warehouse
 
-Puzzle: https://adventofcode.com/2026/day/11
+## Puzzle
+
+[Day 11 on adventofcode.com](https://adventofcode.com/2026/day/11)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | Which location ID does the program give for item number 2026? | **`14666648`** |
+| 2 | How many location IDs does the program turn into item number 2026? | **`242697312013440`** |
 
 ## Approach
 

@@ -1,6 +1,13 @@
 # Day 6 — Obscured Airfield
 
-Puzzle: https://adventofcode.com/2026/day/6
+## Puzzle
+
+[Day 6 on adventofcode.com](https://adventofcode.com/2026/day/6)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | What is the ID of the light in the middle of the square grid of lights? | **`1492`** |
+| 2 | Where is light 2026 once lights 1, 2 and 3 are placed at their given coordinates? | **`46,48`** |
 
 ## Approach
 

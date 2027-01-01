@@ -1,6 +1,13 @@
 # Day 3 — Foggy Forest
 
-Puzzle: https://adventofcode.com/2026/day/3
+## Puzzle
+
+[Day 3 on adventofcode.com](https://adventofcode.com/2026/day/3)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | How many squares with sides along the grid lines have a tree on all four corners? | **`349`** |
+| 2 | How many squares at any angle have a tree on all four corners? | **`1862`** |
 
 ## Approach
 

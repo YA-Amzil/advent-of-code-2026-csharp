@@ -1,6 +1,13 @@
 # Day 12 — Unfathomable Workshop
 
-Puzzle: https://adventofcode.com/2026/day/12
+## Puzzle
+
+[Day 12 on adventofcode.com](https://adventofcode.com/2026/day/12)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | How many steps does the shortest route take from the left column to the right column of the fully expanded workshop? | **`882507599436548`** |
+| 2 | No puzzle: the last star comes with collecting all the others. | — |
 
 ## Approach
 

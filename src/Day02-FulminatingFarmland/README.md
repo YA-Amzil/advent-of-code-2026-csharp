@@ -1,6 +1,13 @@
 # Day 2 — Fulminating Farmland
 
-Puzzle: https://adventofcode.com/2026/day/2
+## Puzzle
+
+[Day 2 on adventofcode.com](https://adventofcode.com/2026/day/2)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | How far does the robot travel when it follows the program as written? | **`3268`** |
+| 2 | How far does it travel once the program is rearranged so that every move is as long as possible? | **`5575`** |
 
 ## Approach
 

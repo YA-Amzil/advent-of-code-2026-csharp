@@ -1,6 +1,13 @@
 # Day 7 — Lava Flows
 
-Puzzle: https://adventofcode.com/2026/day/7
+## Puzzle
+
+[Day 7 on adventofcode.com](https://adventofcode.com/2026/day/7)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | What are the coordinates of the SHOVEL, according to the location descriptions? | **`14174,16656`** |
+| 2 | What are the coordinates of the location named X? | **`11427,19352`** |
 
 ## Approach
 

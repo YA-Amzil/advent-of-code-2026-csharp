@@ -1,6 +1,13 @@
 # Day 10 — Icy Expanse
 
-Puzzle: https://adventofcode.com/2026/day/10
+## Puzzle
+
+[Day 10 on adventofcode.com](https://adventofcode.com/2026/day/10)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | What is the product, over all regions, of the fewest instructions to move every robot into its own shelter? | **`35693199360`** |
+| 2 | What is that product when every instruction goes to all robots in a region at once? | **`881654400`** |
 
 ## Approach
 

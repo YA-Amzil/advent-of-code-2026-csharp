@@ -1,6 +1,13 @@
 # Day 4 — Perilous Pier
 
-Puzzle: https://adventofcode.com/2026/day/4
+## Puzzle
+
+[Day 4 on adventofcode.com](https://adventofcode.com/2026/day/4)
+
+| Part | Question | Answer |
+|:----:|----------|-------:|
+| 1 | What is the total of the fewest printer instructions needed to reprint each barcode? | **`7990`** |
+| 2 | How many instructions does the printer need for the one long barcode made by joining all lines? | **`1729`** |
 
 ## Approach
 
